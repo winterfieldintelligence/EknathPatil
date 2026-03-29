@@ -441,15 +441,6 @@ to{transform:rotate(360deg)}}
   .cur,.cur-r{display:none}
 }
 
-/* Mobile alert */
-.mobile-alert{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;padding:24px}
-.mobile-alert-card{width:min(420px,92vw);border:1px solid rgba(255,255,255,0.2);border-radius:16px;background:rgba(12,12,14,0.92);padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,0.4);text-align:center}
-.mobile-alert-title{font-size:16px;font-weight:700;letter-spacing:.04em;color:#fff;margin-bottom:8px;text-transform:uppercase}
-.mobile-alert-text{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:16px}
-.mobile-alert-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:#fff;color:#0b0b0b;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-@media (max-width: 768px){
-  .mobile-alert.show{display:flex}
-}
 
 
 </style>
@@ -458,14 +449,6 @@ to{transform:rotate(360deg)}}
 
 <div class="cur" id="cur"></div>
 <div class="cur-r" id="curR"></div>
-
-<div class="mobile-alert" id="mobileAlert" aria-live="polite">
-  <div class="mobile-alert-card">
-    <div class="mobile-alert-title">Open in Desktop</div>
-    <div class="mobile-alert-text">For the best experience, open this website on a desktop.</div>
-    <button class="mobile-alert-btn" id="mobileAlertClose">Continue</button>
-  </div>
-</div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -850,25 +833,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
 
 
 <script>
-// Mobile alert
-const mobileAlert=document.getElementById('mobileAlert');
-const mobileAlertClose=document.getElementById('mobileAlertClose');
-function handleMobileAlert(){
-  if(!mobileAlert) return;
-  if(window.innerWidth<=768){
-    mobileAlert.classList.add('show');
-  } else {
-    mobileAlert.classList.remove('show');
-  }
-}
-if(mobileAlertClose){
-  mobileAlertClose.addEventListener('click',()=>{
-    mobileAlert.classList.remove('show');
-  });
-}
-window.addEventListener('resize', handleMobileAlert);
-handleMobileAlert();
-
 const skills=[
   {label:"Web Development", icon:"assets/icons/html5.png", iconClass:"white"},
   {label:"Android Development", icon:"assets/icons/android-studio.png", iconClass:"large"},
